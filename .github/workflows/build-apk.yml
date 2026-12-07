@@ -1,5 +1,36 @@
 
-      - name: Build NOVA Debug APK
+name: NOVA Client APK Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Amethyst source
+        uses: actions/checkout@v4
+        with:
+          ref: v3_openjdk
+          submodules: recursive
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Make Gradle executable
+        run: chmod +x gradlew
+
+      - name: Build NOVA APK
         run: ./gradlew :app_pojavlauncher:assembleDebug
 
       - name: Upload APK
